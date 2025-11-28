@@ -1,20 +1,14 @@
-import { Component, OnInit } from '@angular/core';
-import { PokedexApi } from '../../../../domain/api/pokedex-api';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { HeaderComponent } from '@shared/components/header/header';
+import { FooterComponent } from '@shared/components/footer/footer';
+import { CatalogHeaderComponent } from '@ui/pokedex/components/catalog-header/catalog-header';
+import { PokemonCatalogComponent } from '@ui/pokedex/components/pokemon-catalog/pokemon-catalog';
 
 @Component({
-  selector: 'app-pokedex-page',
-  imports: [],
+  selector: 'pokedex-page',
+  imports: [HeaderComponent, FooterComponent, CatalogHeaderComponent, PokemonCatalogComponent],
   templateUrl: './pokedex-page.html',
   styleUrl: './pokedex-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PokedexPage implements OnInit {
-
-
-  constructor(private pokedexApi: PokedexApi) { }
-
-  ngOnInit(): void {
-    this.pokedexApi.getPokemonList().subscribe(data => {
-      console.log(data);
-    });
-  }
-}
+export class PokedexPage {}

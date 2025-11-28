@@ -1,0 +1,26 @@
+@if (pokemons().length > 0) {
+  <section class="highlights-section">
+    <h3 class="section-title">Pokémons Destacados</h3>
+    <div class="pokemon-grid">
+      @for (pokemon of pokemons(); track pokemon.id) {
+        <pokemon-simple-card [pokemon]="pokemon" />
+      }
+    </div>
+    <div class="section-action">
+      <button class="btn-explore" (click)="goToCatalog()">Conócelos a todos</button>
+    </div>
+  </section>
+}
+
+@if (loading()) {
+  <section class="loading-section">
+    <div class="spinner"></div>
+    <p>Cargando información de Pokémons...</p>
+  </section>
+}
+
+@if (error()) {
+  <section class="error-section">
+    <p class="error-message">{{ error() }}</p>
+  </section>
+}

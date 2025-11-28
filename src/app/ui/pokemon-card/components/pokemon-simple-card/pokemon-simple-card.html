@@ -1,0 +1,10 @@
+<div class="simple-card">
+  @if (pokemon().imgUrl) {
+    <div class="card-image">
+      <img [src]="pokemon().imgUrl" [alt]="pokemon().name" class="pokemon-image" />
+    </div>
+  }
+  <div class="card-content">
+    <h3 class="pokemon-name">{{ pokemon().name }}</h3>
+  </div>
+</div>
